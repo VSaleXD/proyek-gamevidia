@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://biq2dba74utcg"]
+
+[ext_resource type="Script" uid="uid://dgciu5amlq66l" path="res://Script/player.gd" id="1_w51g1"]
+[ext_resource type="Texture2D" uid="uid://xrmfm7tqjryx" path="res://Asset/Cute_Fantasy_Free/Player/Player.png" id="2_4jv7b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0s3br"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0e48y"]
+atlas = ExtResource("2_4jv7b")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epypp"]
+atlas = ExtResource("2_4jv7b")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hol4"]
+atlas = ExtResource("2_4jv7b")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6r6c"]
+atlas = ExtResource("2_4jv7b")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdubu"]
+atlas = ExtResource("2_4jv7b")
+region = Rect2(128, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d21ai"]
+atlas = ExtResource("2_4jv7b")
+region = Rect2(160, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ql73s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0e48y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epypp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hol4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q6r6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kdubu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d21ai")
+}],
+"loop": 1,
+"name": &"idle_right",
+"speed": 5.0
+}]
+
+[node name="Game" type="Node2D" unique_id=1724594320]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=976508380]
+script = ExtResource("1_w51g1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1179662215]
+shape = SubResource("RectangleShape2D_0s3br")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1476596188]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_ql73s")
+animation = &"idle_right"
+frame = 5
+frame_progress = 0.5388053
+
+[node name="Pemandagan" type="SubViewport" parent="." unique_id=1120004223]
+
+[node name="Luar" type="Node2D" parent="Pemandagan" unique_id=653890628]
+
+[node name="Background" type="Parallax2D" parent="Pemandagan/Luar" unique_id=1580882629]
+
+[node name="Window" type="TextureRect" parent="." unique_id=1506008985]
+offset_right = 40.0
+offset_bottom = 40.0
