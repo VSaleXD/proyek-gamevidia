@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://1xdm7uwdxmbo"]
+
+[ext_resource type="Script" uid="uid://bitc7gb4wmxuk" path="res://Script/photo_slot.gd" id="1_7b5o0"]
+
+[node name="PhotoSlot" type="TextureButton" unique_id=802301244]
+custom_minimum_size = Vector2(110, 130)
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("1_7b5o0")
+
+[node name="PhotoImage" type="TextureRect" parent="." unique_id=1800652725]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6

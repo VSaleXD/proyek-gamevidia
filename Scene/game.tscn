@@ -1,81 +1,122 @@
 [gd_scene format=3 uid="uid://biq2dba74utcg"]
 
-[ext_resource type="Script" uid="uid://dgciu5amlq66l" path="res://Script/player.gd" id="1_w51g1"]
-[ext_resource type="Texture2D" uid="uid://xrmfm7tqjryx" path="res://Asset/Cute_Fantasy_Free/Player/Player.png" id="2_4jv7b"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0s3br"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0e48y"]
-atlas = ExtResource("2_4jv7b")
-region = Rect2(0, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_epypp"]
-atlas = ExtResource("2_4jv7b")
-region = Rect2(32, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0hol4"]
-atlas = ExtResource("2_4jv7b")
-region = Rect2(64, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q6r6c"]
-atlas = ExtResource("2_4jv7b")
-region = Rect2(96, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_kdubu"]
-atlas = ExtResource("2_4jv7b")
-region = Rect2(128, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_d21ai"]
-atlas = ExtResource("2_4jv7b")
-region = Rect2(160, 32, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_ql73s"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0e48y")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_epypp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0hol4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_q6r6c")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_kdubu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_d21ai")
-}],
-"loop": 1,
-"name": &"idle_right",
-"speed": 5.0
-}]
+[ext_resource type="Script" uid="uid://bm7ujd57wu6fd" path="res://Script/analog_kamera.gd" id="1_h8jt7"]
+[ext_resource type="Script" uid="uid://6w3bpj1v8i5f" path="res://Script/sceneryScroll.gd" id="1_thj8p"]
+[ext_resource type="Texture2D" uid="uid://cqfin3ilhwyua" path="res://Asset/PemandanganIndonesia/Layer 1 Indonesia.png" id="2_h8jt7"]
+[ext_resource type="Texture2D" uid="uid://dsekahvmje38e" path="res://Asset/kenney_crosshairPack/PNG/Black Retina/crosshair003.png" id="3_0ka5k"]
+[ext_resource type="Texture2D" uid="uid://ddvjw0pnashil" path="res://Asset/PemandanganIndonesia/Layer 2 Indonesia.png" id="3_sagxc"]
+[ext_resource type="Texture2D" uid="uid://cb58u74whgenw" path="res://Asset/PemandanganIndonesia/layer 3.png" id="4_8f6ah"]
+[ext_resource type="Texture2D" uid="uid://c8xicbtgmv4sc" path="res://Asset/PemandanganIndonesia/layer 4.png" id="5_twwsd"]
+[ext_resource type="Texture2D" uid="uid://cd4mf7t2ibine" path="res://Asset/PemandanganIndonesia/Kereta Indonesia.png" id="6_c6b8m"]
+[ext_resource type="Texture2D" uid="uid://cbt6s5ykmtq1y" path="res://Asset/PemandanganIndonesia/monas.png" id="8_c6b8m"]
+[ext_resource type="Script" uid="uid://7uhojnghc2tq" path="res://Script/objectives.gd" id="8_sagxc"]
+[ext_resource type="Texture2D" uid="uid://dbjjqq8nyjpyd" path="res://Asset/PemandanganIndonesia/itb.png" id="9_0ka5k"]
+[ext_resource type="Texture2D" uid="uid://cai76b0ybe0oj" path="res://Asset/PemandanganIndonesia/ipb.png" id="10_ha7wd"]
 
 [node name="Game" type="Node2D" unique_id=1724594320]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=976508380]
-script = ExtResource("1_w51g1")
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1453842071]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1179662215]
-shape = SubResource("RectangleShape2D_0s3br")
+[node name="Objectives" type="Node2D" parent="." unique_id=1701165737 node_paths=PackedStringArray("analog_camera", "checklist_label")]
+script = ExtResource("8_sagxc")
+analog_camera = NodePath("../AnalogKamera")
+checklist_label = NodePath("../UI/Checklist")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1476596188]
+[node name="AnalogKamera" type="Node2D" parent="." unique_id=959592527 node_paths=PackedStringArray("reticle_node", "flash_rect", "camera_2d", "window_layer", "viewfinder_layer")]
+script = ExtResource("1_h8jt7")
+reticle_node = NodePath("Reticle")
+flash_rect = NodePath("../UI/Flash")
+camera_2d = NodePath("../Camera2D")
+window_layer = NodePath("../Pemandagan/Dalam")
+viewfinder_layer = NodePath("../ViewLayer")
+
+[node name="Reticle" type="Node2D" parent="AnalogKamera" unique_id=1406744344]
+position = Vector2(431, 205)
+
+[node name="Sprite2D" type="Sprite2D" parent="AnalogKamera/Reticle" unique_id=1426394835]
+z_index = 6
+position = Vector2(-106.500015, -106.500015)
+texture = ExtResource("3_0ka5k")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1634668236]
+
+[node name="Flash" type="ColorRect" parent="UI" unique_id=1076331985]
+offset_left = 18.0
+offset_top = 10.0
+offset_right = 1286.0
+offset_bottom = 714.0
+color = Color(1, 1, 1, 0)
+
+[node name="Checklist" type="Label" parent="UI" unique_id=1924127089]
+offset_right = 262.6087
+offset_bottom = 151.0
+text = "TESTING
+"
+
+[node name="Pemandagan" type="Node2D" parent="." unique_id=529161024]
+
+[node name="Luar" type="Node2D" parent="Pemandagan" unique_id=653890628 node_paths=PackedStringArray("sky_layer", "mountain_layer", "city_layer", "track_layer", "landmarks_container")]
+position = Vector2(999, 249)
+script = ExtResource("1_thj8p")
+sky_layer = NodePath("Langit")
+mountain_layer = NodePath("Gunung")
+city_layer = NodePath("Kota")
+track_layer = NodePath("Track")
+landmarks_container = NodePath("Landmark")
+
+[node name="Langit" type="Parallax2D" parent="Pemandagan/Luar" unique_id=2129959015]
+
+[node name="Sprite2D" type="Sprite2D" parent="Pemandagan/Luar/Langit" unique_id=1871624795]
+texture = ExtResource("2_h8jt7")
+
+[node name="Gunung" type="Parallax2D" parent="Pemandagan/Luar" unique_id=279474008]
+scroll_offset = Vector2(-15, -194)
+
+[node name="Sprite2D" type="Sprite2D" parent="Pemandagan/Luar/Gunung" unique_id=291477458]
+texture = ExtResource("3_sagxc")
+
+[node name="Kota" type="Parallax2D" parent="Pemandagan/Luar" unique_id=939122313]
+
+[node name="Sprite2D" type="Sprite2D" parent="Pemandagan/Luar/Kota" unique_id=1579516123]
 texture_filter = 1
-sprite_frames = SubResource("SpriteFrames_ql73s")
-animation = &"idle_right"
-frame = 5
-frame_progress = 0.5388053
+position = Vector2(2.9999995, -21)
+texture = ExtResource("4_8f6ah")
 
-[node name="Pemandagan" type="SubViewport" parent="." unique_id=1120004223]
+[node name="Track" type="Parallax2D" parent="Pemandagan/Luar" unique_id=884102877]
 
-[node name="Luar" type="Node2D" parent="Pemandagan" unique_id=653890628]
+[node name="Sprite2D" type="Sprite2D" parent="Pemandagan/Luar/Track" unique_id=1374910011]
+position = Vector2(-2, -44)
+texture = ExtResource("5_twwsd")
 
-[node name="Background" type="Parallax2D" parent="Pemandagan/Luar" unique_id=1580882629]
+[node name="Landmark" type="Node2D" parent="Pemandagan/Luar" unique_id=603953068]
 
-[node name="Window" type="TextureRect" parent="." unique_id=1506008985]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Monas" type="Sprite2D" parent="Pemandagan/Luar/Landmark" unique_id=132693292 groups=["Monas"]]
+position = Vector2(513, -4)
+scale = Vector2(0.7068452, 0.7068452)
+texture = ExtResource("8_c6b8m")
+
+[node name="ITB" type="Sprite2D" parent="Pemandagan/Luar/Landmark" unique_id=144607788 groups=["itb"]]
+texture_filter = 1
+position = Vector2(982, -10.000046)
+scale = Vector2(0.49888393, 0.49888393)
+texture = ExtResource("9_0ka5k")
+
+[node name="IPB" type="Sprite2D" parent="Pemandagan/Luar/Landmark" unique_id=704108038 groups=["ipb"]]
+texture_filter = 1
+position = Vector2(-347.00003, 45.999985)
+scale = Vector2(0.58816963, 0.58816963)
+texture = ExtResource("10_ha7wd")
+
+[node name="Dalam" type="CanvasLayer" parent="Pemandagan" unique_id=356379283]
+
+[node name="Jendela" type="Sprite2D" parent="Pemandagan/Dalam" unique_id=1715082916]
+texture_filter = 1
+position = Vector2(641, 361)
+scale = Vector2(0.9309894, 0.93098956)
+texture = ExtResource("6_c6b8m")
+
+[node name="WindowFocusPoint" type="Marker2D" parent="Pemandagan" unique_id=123248989]
+position = Vector2(657, 299)
+
+[node name="ViewLayer" type="CanvasLayer" parent="." unique_id=2027940744]
+layer = 2

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://3dr0blv63d3g"]
+
+[ext_resource type="Script" uid="uid://dflxwcf2o7sew" path="res://Script/photo_gallery.gd" id="1_hcktp"]
+
+[node name="PhotoGallery" type="Control" unique_id=789853121]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_hcktp")

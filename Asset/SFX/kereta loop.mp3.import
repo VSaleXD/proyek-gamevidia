@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dwbk16pijvjeo"
+path="res://.godot/imported/kereta loop.mp3-08ff42d5d6955ba0486dbc666cb9615f.mp3str"
+
+[deps]
+
+source_file="res://Asset/SFX/kereta loop.mp3"
+dest_files=["res://.godot/imported/kereta loop.mp3-08ff42d5d6955ba0486dbc666cb9615f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
