@@ -1,8 +1,233 @@
 [gd_scene format=3 uid="uid://3dr0blv63d3g"]
 
-[ext_resource type="Script" uid="uid://dflxwcf2o7sew" path="res://Script/photo_gallery.gd" id="1_hcktp"]
+[ext_resource type="Texture2D" uid="uid://c1vtxnulgesax" path="res://Asset/gambarTesa/diary.png" id="diary"]
+[ext_resource type="Texture2D" uid="uid://bxyebt6k7lh76" path="res://Asset/gambarTesa/frame+frameselection.png" id="frame"]
+[ext_resource type="Script" uid="uid://dflxwcf2o7sew" path="res://Script/photo_gallery.gd" id="script"]
+[ext_resource type="PackedScene" uid="uid://1xdm7uwdxmbo" path="res://Scene/photo_slot.tscn" id="slot"]
+[ext_resource type="Texture2D" uid="uid://pdri0uw0tj4i" path="res://Asset/gambarTesa/ui.png" id="ui"]
 
-[node name="PhotoGallery" type="Control" unique_id=789853121]
+[sub_resource type="AtlasTexture" id="prev_n"]
+atlas = ExtResource("ui")
+region = Rect2(64, 19, 17, 11)
+
+[sub_resource type="AtlasTexture" id="prev_p"]
+atlas = ExtResource("ui")
+region = Rect2(318, 19, 17, 11)
+
+[sub_resource type="AtlasTexture" id="prev_h"]
+atlas = ExtResource("ui")
+region = Rect2(191, 19, 17, 11)
+
+[sub_resource type="AtlasTexture" id="next_n"]
+atlas = ExtResource("ui")
+region = Rect2(64, 3, 17, 11)
+
+[sub_resource type="AtlasTexture" id="next_p"]
+atlas = ExtResource("ui")
+region = Rect2(322, 3, 17, 11)
+
+[sub_resource type="AtlasTexture" id="next_h"]
+atlas = ExtResource("ui")
+region = Rect2(193, 3, 17, 11)
+
+[sub_resource type="AtlasTexture" id="close_n"]
+atlas = ExtResource("ui")
+region = Rect2(100, 26, 21, 18)
+
+[sub_resource type="AtlasTexture" id="close_p"]
+atlas = ExtResource("ui")
+region = Rect2(356, 26, 21, 18)
+
+[sub_resource type="AtlasTexture" id="close_h"]
+atlas = ExtResource("ui")
+region = Rect2(228, 26, 21, 18)
+
+[node name="PhotoGallery" type="Control" unique_id=797082748 node_paths=PackedStringArray("left_page_grid", "preview_frame", "preview_photo", "info_label", "prev_button", "next_button", "delete_button", "close_button", "zoom_button", "detail_view", "detail_photo")]
+process_mode = 3
+visible = false
 layout_mode = 3
-anchors_preset = 0
-script = ExtResource("1_hcktp")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("script")
+slot_scene = ExtResource("slot")
+frame_sheet = ExtResource("frame")
+left_page_grid = NodePath("LeftPage/PhotoGrid")
+preview_frame = NodePath("PreviewFrame")
+preview_photo = NodePath("PreviewFrame/PreviewPhoto")
+info_label = NodePath("InfoLabel")
+prev_button = NodePath("PrevButton")
+next_button = NodePath("NextButton")
+delete_button = NodePath("DeleteButton")
+close_button = NodePath("CloseButton")
+zoom_button = NodePath("ZoomButton")
+detail_view = NodePath("DetailView")
+detail_photo = NodePath("DetailView/DetailPhoto")
+
+[node name="Dimmer" type="ColorRect" parent="." unique_id=1915287915]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Book" type="TextureRect" parent="." unique_id=862243610]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 40.0
+offset_right = 1090.0
+offset_bottom = 679.0
+mouse_filter = 2
+texture = ExtResource("diary")
+expand_mode = 1
+
+[node name="LeftPage" type="CenterContainer" parent="." unique_id=109898006]
+layout_mode = 0
+offset_left = 316.0
+offset_top = 100.0
+offset_right = 631.0
+offset_bottom = 476.0
+
+[node name="PhotoGrid" type="GridContainer" parent="LeftPage" unique_id=1685127273]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 2
+
+[node name="PreviewFrame" type="TextureRect" parent="." unique_id=1385353831]
+layout_mode = 0
+offset_left = 683.0
+offset_top = 105.0
+offset_right = 911.0
+offset_bottom = 405.0
+mouse_default_cursor_shape = 2
+expand_mode = 1
+
+[node name="PreviewPhoto" type="TextureRect" parent="PreviewFrame" unique_id=1095334287]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2105
+anchor_top = 0.2
+anchor_right = 0.7895
+anchor_bottom = 0.72
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="InfoLabel" type="Label" parent="." unique_id=1042274055]
+layout_mode = 0
+offset_left = 655.0
+offset_top = 415.0
+offset_right = 940.0
+offset_bottom = 472.0
+theme_override_colors/font_color = Color(0.28, 0.17, 0.12, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="DeleteButton" type="Button" parent="." unique_id=361592544]
+layout_mode = 0
+offset_left = 808.0
+offset_top = 482.0
+offset_right = 948.0
+offset_bottom = 516.0
+theme_override_font_sizes/font_size = 16
+text = "Hapus"
+
+[node name="ZoomButton" type="Button" parent="." unique_id=1036194140]
+layout_mode = 0
+offset_left = 658.0
+offset_top = 482.0
+offset_right = 798.0
+offset_bottom = 516.0
+theme_override_font_sizes/font_size = 16
+text = "Perbesar"
+
+[node name="PrevButton" type="TextureButton" parent="." unique_id=998976693]
+layout_mode = 0
+offset_left = 330.0
+offset_top = 484.0
+offset_right = 381.0
+offset_bottom = 517.0
+texture_normal = SubResource("prev_n")
+texture_pressed = SubResource("prev_p")
+texture_hover = SubResource("prev_h")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="NextButton" type="TextureButton" parent="." unique_id=2113112330]
+layout_mode = 0
+offset_left = 566.0
+offset_top = 484.0
+offset_right = 617.0
+offset_bottom = 517.0
+texture_normal = SubResource("next_n")
+texture_pressed = SubResource("next_p")
+texture_hover = SubResource("next_h")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="CloseButton" type="TextureButton" parent="." unique_id=203848175]
+layout_mode = 0
+offset_left = 1105.0
+offset_top = 50.0
+offset_right = 1168.0
+offset_bottom = 104.0
+texture_normal = SubResource("close_n")
+texture_pressed = SubResource("close_p")
+texture_hover = SubResource("close_h")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="DetailView" type="Control" parent="." unique_id=460666053]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+
+[node name="DetailDimmer" type="ColorRect" parent="DetailView" unique_id=1598891564]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.88)
+
+[node name="DetailBorder" type="ColorRect" parent="DetailView" unique_id=1530024862]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 41.0
+offset_right = 1136.0
+offset_bottom = 679.0
+mouse_filter = 2
+color = Color(0.97, 0.93, 0.91, 1)
+
+[node name="DetailPhoto" type="TextureRect" parent="DetailView" unique_id=191364177]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 57.0
+offset_right = 1120.0
+offset_bottom = 663.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DetailHint" type="Label" parent="DetailView" unique_id=2023459864]
+layout_mode = 0
+offset_top = 686.0
+offset_right = 1280.0
+offset_bottom = 716.0
+theme_override_colors/font_color = Color(0.9, 0.85, 0.8, 1)
+theme_override_font_sizes/font_size = 14
+text = "Klik atau tekan Esc untuk menutup"
+horizontal_alignment = 1

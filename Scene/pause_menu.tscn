@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Script/pause_menu.gd" id="script"]
+[ext_resource type="Texture2D" path="res://Asset/gambarTesa/ui.png" id="ui"]
+[ext_resource type="FontFile" path="res://Asset/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="font_b"]
+
+[sub_resource type="AtlasTexture" id="cont_n"]
+atlas = ExtResource("ui")
+region = Rect2(2, 53, 46, 15)
+
+[sub_resource type="AtlasTexture" id="cont_h"]
+atlas = ExtResource("ui")
+region = Rect2(130, 53, 46, 15)
+
+[sub_resource type="AtlasTexture" id="cont_p"]
+atlas = ExtResource("ui")
+region = Rect2(258, 53, 46, 15)
+
+[sub_resource type="AtlasTexture" id="exit_n"]
+atlas = ExtResource("ui")
+region = Rect2(2, 69, 46, 15)
+
+[sub_resource type="AtlasTexture" id="exit_h"]
+atlas = ExtResource("ui")
+region = Rect2(130, 69, 46, 15)
+
+[sub_resource type="AtlasTexture" id="exit_p"]
+atlas = ExtResource("ui")
+region = Rect2(258, 69, 46, 15)
+
+[node name="PauseMenu" type="Control" node_paths=PackedStringArray("continue_button", "exit_button")]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("script")
+continue_button = NodePath("Center/VBox/ContinueButton")
+exit_button = NodePath("Center/VBox/ExitButton")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.9, 0.82, 1)
+theme_override_fonts/font = ExtResource("font_b")
+theme_override_font_sizes/font_size = 40
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ContinueButton" type="TextureButton" parent="Center/VBox"]
+custom_minimum_size = Vector2(207, 68)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+texture_normal = SubResource("cont_n")
+texture_pressed = SubResource("cont_p")
+texture_hover = SubResource("cont_h")
+
+[node name="ExitButton" type="TextureButton" parent="Center/VBox"]
+custom_minimum_size = Vector2(207, 68)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+texture_normal = SubResource("exit_n")
+texture_pressed = SubResource("exit_p")
+texture_hover = SubResource("exit_h")

@@ -14,10 +14,15 @@ signal gallery_closed
 @export var preview_frame: TextureRect
 @export var preview_photo: TextureRect
 @export var info_label: Label
-@export var prev_button: Button
-@export var next_button: Button
-@export var delete_button: Button
-@export var close_button: Button
+@export var prev_button: BaseButton
+@export var next_button: BaseButton
+@export var delete_button: BaseButton
+@export var close_button: BaseButton
+
+@export_group("Detail View")
+@export var zoom_button: BaseButton
+@export var detail_view: Control
+@export var detail_photo: TextureRect
 
 var _photo_paths: Array[String] = []
 var _current_page: int = 0
@@ -26,6 +31,7 @@ var _slots: Array[PhotoSlot] = []
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	if prev_button != null:
 		prev_button.pressed.connect(_on_prev_pressed)
 	if next_button != null:
@@ -34,19 +40,21 @@ func _ready() -> void:
 		delete_button.pressed.connect(_on_delete_pressed)
 	if close_button != null:
 		close_button.pressed.connect(close_gallery)
+	if zoom_button != null:
+		zoom_button.pressed.connect(open_detail)
+	if preview_frame != null:
+		preview_frame.gui_input.connect(_on_preview_gui_input)
+	if detail_view != null:
+		detail_view.visible = false
+		detail_view.gui_input.connect(_on_detail_gui_input)
 
 	_setup_preview_frame_atlas()
 	if visible:
 		open_gallery()
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed("ui_cancel"):
-		close_gallery()
-		get_viewport().set_input_as_handled()
-
-
 func open_gallery() -> void:
+	close_detail()
 	visible = true
 	_scan_photos()
 	_current_page = 0
@@ -54,8 +62,45 @@ func open_gallery() -> void:
 
 
 func close_gallery() -> void:
+	close_detail()
 	visible = false
 	gallery_closed.emit()
+
+
+# Dipanggil saat Esc: tutup tampilan detail dulu, baru galeri.
+func request_close() -> void:
+	if detail_view != null and detail_view.visible:
+		close_detail()
+	else:
+		close_gallery()
+
+
+func open_detail() -> void:
+	if detail_view == null or detail_photo == null:
+		return
+	if _selected_path == "" or preview_photo == null or preview_photo.texture == null:
+		return
+	detail_photo.texture = preview_photo.texture
+	detail_view.visible = true
+
+
+func close_detail() -> void:
+	if detail_view != null:
+		detail_view.visible = false
+
+
+func _on_preview_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		if mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+			open_detail()
+
+
+func _on_detail_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		if mb.pressed:
+			close_detail()
 
 
 func _setup_preview_frame_atlas() -> void:
@@ -108,7 +153,7 @@ func _render_page() -> void:
 		next_button.disabled = (_current_page >= total_pages - 1)
 
 	if total_photos == 0:
-		_clear_preview("Belum ada foto tersimpan.\nKlik kanan saat bermain untuk memotret!")
+		_clear_preview("Belum ada foto tersimpan")
 		return
 
 	var start_idx: int = _current_page * items_per_page
@@ -148,6 +193,8 @@ func _on_slot_selected(selected_slot: PhotoSlot) -> void:
 		preview_photo.texture = selected_slot.photo_texture
 	if delete_button != null:
 		delete_button.disabled = false
+	if zoom_button != null:
+		zoom_button.disabled = false
 	if info_label != null:
 		var idx: int = _photo_paths.find(_selected_path)
 		info_label.text = "Memori #%d\n%s" % [idx + 1, _selected_path.get_file()]
@@ -159,6 +206,8 @@ func _clear_preview(message: String) -> void:
 		preview_photo.texture = null
 	if delete_button != null:
 		delete_button.disabled = true
+	if zoom_button != null:
+		zoom_button.disabled = true
 	if info_label != null:
 		info_label.text = message
 

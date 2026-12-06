@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://c5wg3wf2a8ath"]
+
+[ext_resource type="Texture2D" uid="uid://ddcl37ggu8i2f" path="res://Asset/gambarTesa/main.png" id="2_pvidh"]
+[ext_resource type="PackedScene" uid="uid://3dr0blv63d3g" path="res://Scene/photo_gallery.tscn" id="gallery_scene"]
+[ext_resource type="Script" uid="uid://dybr4w3uj5h2t" path="res://Script/main_menu.gd" id="script"]
+[ext_resource type="Texture2D" uid="uid://pdri0uw0tj4i" path="res://Asset/gambarTesa/ui.png" id="ui"]
+[ext_resource type="Texture2D" uid="uid://csvg68qy64dxa" path="res://Asset/gambarTesa/ui_pictures.png" id="ui_pic"]
+
+[sub_resource type="AtlasTexture" id="play_n"]
+atlas = ExtResource("ui")
+region = Rect2(2, 37, 46, 15)
+
+[sub_resource type="AtlasTexture" id="play_p"]
+atlas = ExtResource("ui")
+region = Rect2(258, 37, 46, 15)
+
+[sub_resource type="AtlasTexture" id="play_h"]
+atlas = ExtResource("ui")
+region = Rect2(130, 37, 46, 15)
+
+[sub_resource type="AtlasTexture" id="cont_n"]
+atlas = ExtResource("ui")
+region = Rect2(2, 53, 46, 15)
+
+[sub_resource type="AtlasTexture" id="cont_p"]
+atlas = ExtResource("ui")
+region = Rect2(258, 53, 46, 15)
+
+[sub_resource type="AtlasTexture" id="cont_h"]
+atlas = ExtResource("ui")
+region = Rect2(130, 53, 46, 15)
+
+[sub_resource type="AtlasTexture" id="pic_n"]
+atlas = ExtResource("ui_pic")
+region = Rect2(0, 0, 46, 15)
+
+[sub_resource type="AtlasTexture" id="pic_p"]
+atlas = ExtResource("ui_pic")
+region = Rect2(92, 0, 46, 15)
+
+[sub_resource type="AtlasTexture" id="pic_h"]
+atlas = ExtResource("ui_pic")
+region = Rect2(46, 0, 46, 15)
+
+[sub_resource type="AtlasTexture" id="exit_n"]
+atlas = ExtResource("ui")
+region = Rect2(2, 69, 46, 15)
+
+[sub_resource type="AtlasTexture" id="exit_p"]
+atlas = ExtResource("ui")
+region = Rect2(258, 69, 46, 15)
+
+[sub_resource type="AtlasTexture" id="exit_h"]
+atlas = ExtResource("ui")
+region = Rect2(130, 69, 46, 15)
+
+[node name="MainMenu" type="Control" unique_id=314520513 node_paths=PackedStringArray("play_button", "continue_button", "gallery_button", "exit_button", "gallery")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("script")
+play_button = NodePath("Menu/VBox/PlayButton")
+continue_button = NodePath("Menu/VBox/ContinueButton")
+gallery_button = NodePath("Menu/VBox/GalleryButton")
+exit_button = NodePath("Menu/VBox/ExitButton")
+gallery = NodePath("PhotoGallery")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1677876644]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_pvidh")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="ColorRect" parent="." unique_id=697848781]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.04, 0.08, 0.55)
+
+[node name="Title" type="Label" parent="." unique_id=735230823]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 90.0
+offset_bottom = 200.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.96, 0.9, 0.82, 1)
+theme_override_font_sizes/font_size = 96
+text = "CLICK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Menu" type="CenterContainer" parent="." unique_id=1564932213]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -470.0
+offset_top = 101.0
+offset_right = -470.0
+offset_bottom = -129.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Menu" unique_id=1204941814]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PlayButton" type="TextureButton" parent="Menu/VBox" unique_id=735710420]
+custom_minimum_size = Vector2(207, 68)
+layout_mode = 2
+texture_normal = SubResource("play_n")
+texture_pressed = SubResource("play_p")
+texture_hover = SubResource("play_h")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ContinueButton" type="TextureButton" parent="Menu/VBox" unique_id=1036957887]
+visible = false
+custom_minimum_size = Vector2(207, 68)
+layout_mode = 2
+texture_normal = SubResource("cont_n")
+texture_pressed = SubResource("cont_p")
+texture_hover = SubResource("cont_h")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="GalleryButton" type="TextureButton" parent="Menu/VBox" unique_id=800632308]
+custom_minimum_size = Vector2(207, 68)
+layout_mode = 2
+texture_normal = SubResource("pic_n")
+texture_pressed = SubResource("pic_p")
+texture_hover = SubResource("pic_h")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ExitButton" type="TextureButton" parent="Menu/VBox" unique_id=1639949074]
+custom_minimum_size = Vector2(207, 68)
+layout_mode = 2
+texture_normal = SubResource("exit_n")
+texture_pressed = SubResource("exit_p")
+texture_hover = SubResource("exit_h")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PhotoGallery" parent="." unique_id=1066151837 instance=ExtResource("gallery_scene")]
+layout_mode = 1

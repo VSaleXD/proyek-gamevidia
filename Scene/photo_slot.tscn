@@ -1,17 +1,23 @@
 [gd_scene format=3 uid="uid://1xdm7uwdxmbo"]
 
 [ext_resource type="Script" uid="uid://bitc7gb4wmxuk" path="res://Script/photo_slot.gd" id="1_7b5o0"]
+[ext_resource type="Texture2D" path="res://Asset/gambarTesa/frame+frameselection.png" id="2_frame"]
 
-[node name="PhotoSlot" type="TextureButton" unique_id=802301244]
-custom_minimum_size = Vector2(110, 130)
+[node name="PhotoSlot" type="TextureButton" unique_id=802301244 node_paths=PackedStringArray("photo_rect")]
+custom_minimum_size = Vector2(120, 158)
 ignore_texture_size = true
-stretch_mode = 5
+stretch_mode = 0
 script = ExtResource("1_7b5o0")
+frame_sheet = ExtResource("2_frame")
+photo_rect = NodePath("PhotoImage")
 
 [node name="PhotoImage" type="TextureRect" parent="." unique_id=1800652725]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2105
+anchor_top = 0.2
+anchor_right = 0.7895
+anchor_bottom = 0.72
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 6
